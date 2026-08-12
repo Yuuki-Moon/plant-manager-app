@@ -3,7 +3,11 @@ from nicegui import ui
 from components.navbar import navbar
 from components.table_actions import table_actions
 from repositories.breeder_repo import (
-    create_breeder, delete_breeders, duplicate_breeder, get_all_breeders, update_breeder,
+    create_breeder,
+    delete_breeders,
+    duplicate_breeder,
+    get_all_breeders,
+    update_breeder,
 )
 
 breeder_table_component = None 
