@@ -1,0 +1,28 @@
+[project]
+name = "plant-manager-app"
+version = "0.1.0"
+description = "A Plant manager app built with NiceGUI"
+readme = "README.md"
+authors = [
+    { name = "Arthur Braga Mansur", email = "98914935+Yuuki-Moon@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "nicegui>=3.15.0",
+]
+
+[project.scripts]
+plant-manager-app = "app:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+py-modules = ["app", "config"]
+packages = ["pages", "components", "models"]
