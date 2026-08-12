@@ -1,6 +1,6 @@
 from nicegui import ui
 
-import pages.index # noqa: F401
+import pages.index  # noqa: F401
 from config import get_settings
 
 

@@ -2,7 +2,7 @@ from nicegui import ui
 
 
 def navbar() -> None:
-    with ui.header():
+    with ui.header(), ui.tabs() as tabs:
         one = ui.tab("Home")
         two = ui.tab("Plants")
     with ui.tab_panels(tabs, value=one).classes("w-full"):

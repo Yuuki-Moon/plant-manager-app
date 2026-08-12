@@ -4,7 +4,6 @@ from enum import Enum
 from pydantic import BaseModel
 
 
-
 class Variety(Enum):
     INDICA = "indica"
     SATIVA = "sativa"
