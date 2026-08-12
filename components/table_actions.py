@@ -1,23 +1,14 @@
 from nicegui import ui
 
 
-def table_actions(table, on_delete, on_edit, on_duplicate) -> None:
+def table_actions(get_table, on_delete, on_edit, on_duplicate) -> None:
     with ui.row():
-        ui.button("Select all", on_click=lambda: select_all(table))
-        ui.button("Select none", on_click=lambda: select_none(table))
-        ui.button("Delete", color="red",
-                  on_click=lambda: delete_selected(table, on_delete))
-        ui.button("Edit", on_click=lambda: edit_dialog(table, on_edit))
+        ui.button("Edit", on_click=lambda: edit_dialog(get_table(), on_edit))
         ui.button("Duplicate",
-                  on_click=lambda: duplicate_selected(table, on_duplicate))
-
-
-def select_all(table) -> None:
-    table.selected = list(table.rows)
-
-
-def select_none(table) -> None:
-    table.selected = []
+                  on_click=lambda: duplicate_selected(get_table(), on_duplicate))
+        ui.button("Delete", color="red",
+                  on_click=lambda: delete_selected(get_table(), on_delete))
+        ui.space()
 
 
 def selected_ids(table) -> list[int]:

@@ -9,8 +9,8 @@ def get_all_breeders() -> list[Breeder]:
         return session.exec(select(Breeder).order_by(Breeder.name)).all()
 
 
-def create_breeder(name: str, country: str) -> Breeder:
-    breeder = Breeder(name=name, country=country)
+def create_breeder(name: str, country: str, website: str) -> Breeder:
+    breeder = Breeder(name=name, country=country, website=website)
     with Session(engine) as session:
         session.add(breeder)
         session.commit()
@@ -23,15 +23,15 @@ def delete_breeders(ids: list[int]) -> None:
             session.delete(breeder)
         session.commit()
 
-def update_breeder(breeder_id: int, name: str, country: str) -> None:
+def update_breeder(breeder_id: int, name: str, country: str, website: str) -> None:
     with Session(engine) as session:
         breeder = session.get(Breeder, breeder_id)
-        breeder.name, breeder.country = name, country
+        breeder.name, breeder.country, breeder.website = name, country, website
         session.add(breeder)
         session.commit()
 
 def duplicate_breeder(breeder_id: int) -> None:
     with Session(engine) as session:
         original = session.get(Breeder, breeder_id)
-        session.add(Breeder(name=f"{original.name} (copy)", country=original.country))
+        session.add(Breeder(name=f"{original.name} (copy)", country=original.country, website=original.website))
         session.commit()
