@@ -17,3 +17,21 @@ def create_breeder(name: str, country: str) -> Breeder:
         session.refresh(breeder)
     return breeder
 
+def delete_breeders(ids: list[int]) -> None:
+    with Session(engine) as session:
+        for breeder in session.exec(select(Breeder).where(Breeder.id.in_(ids))):
+            session.delete(breeder)
+        session.commit()
+
+def update_breeder(breeder_id: int, name: str, country: str) -> None:
+    with Session(engine) as session:
+        breeder = session.get(Breeder, breeder_id)
+        breeder.name, breeder.country = name, country
+        session.add(breeder)
+        session.commit()
+
+def duplicate_breeder(breeder_id: int) -> None:
+    with Session(engine) as session:
+        original = session.get(Breeder, breeder_id)
+        session.add(Breeder(name=f"{original.name} (copy)", country=original.country))
+        session.commit()

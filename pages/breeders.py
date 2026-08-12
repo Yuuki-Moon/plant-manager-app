@@ -1,8 +1,10 @@
 from nicegui import ui
 
 from components.navbar import navbar
-from repositories.breeder_repo import create_breeder, get_all_breeders
-
+from components.table_actions import table_actions
+from repositories.breeder_repo import (
+    create_breeder, delete_breeders, duplicate_breeder, get_all_breeders, update_breeder,
+)
 
 breeder_table_component = None 
 
@@ -18,8 +20,14 @@ def breeder_table() -> None:
         {"name": "country", "label": "Country", "field": "country", "sortable": True},
     ],
     rows=[b.model_dump() for b in breeders],
-    selection="single",
+    selection="multiple",
     ).classes("w-full")
+    table_actions(
+        breeder_table_component,
+        on_delete=lambda ids: (delete_breeders(ids), breeder_table.refresh()),
+        on_edit=lambda data: (update_breeder(data["id"], data["name"], data["country"]), breeder_table.refresh()),
+        on_duplicate=lambda bid: (duplicate_breeder(bid), breeder_table.refresh()),
+    )
 
 
 def get_breeder_selection() -> list:
