@@ -4,18 +4,26 @@ from components.navbar import navbar
 from repositories.breeder_repo import create_breeder, get_all_breeders
 
 
+breeder_table_component = None 
+
+
 @ui.refreshable
 def breeder_table() -> None:
-    with Session(engine) as session:
-        breeders = get_all_breeders()
-        ui.table(
-        columns=[
-            {"name": "id", "label": "ID", "field": "id"},
-            {"name": "name", "label": "Name", "field": "name", "sortable": True},
-            {"name": "country", "label": "Country", "field": "country", "sortable": True},
-        ],
-        rows=[b.model_dump() for b in breeders],
+    global breeder_table_component
+    breeders = get_all_breeders()
+    breeder_table_component = ui.table(
+    columns=[
+        {"name": "id", "label": "ID", "field": "id"},
+        {"name": "name", "label": "Name", "field": "name", "sortable": True},
+        {"name": "country", "label": "Country", "field": "country", "sortable": True},
+    ],
+    rows=[b.model_dump() for b in breeders],
+    selection="single",
     ).classes("w-full")
+
+
+def get_breeder_selection() -> list:
+    return breeder_table_component.selected if breeder_table_component else []
 
 
 def breeder_form() -> None:
