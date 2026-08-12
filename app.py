@@ -1,11 +1,16 @@
 from nicegui import ui
 
-import pages.index  # noqa: F401
+import pages.breeders
+import pages.index
+import pages.plants
+import pages.strains  # noqa: F401
 from config import get_settings
+from database import create_db_and_tables
 
 
 def main() -> None:
     settings = get_settings()
+    create_db_and_tables()
     ui.run(
         host=settings["host"],
         port=settings["port"],

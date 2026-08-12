@@ -9,4 +9,5 @@ def get_settings() -> dict:
         "reload": os.getenv("APP_RELOAD", "false").lower() == "true",
         "storage_secret": os.getenv("STORAGE_SECRET"),
         "favicon": "🌱",
+        "database_url": os.getenv("DATABASE_URL", "sqlite:///plant_manager.db"),
     }

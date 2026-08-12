@@ -39,3 +39,4 @@ PORT            Default: 8080         Purpose: Port
 APP_TITLE       Default: Plant Manager  Purpose: Browser tab title
 APP_RELOAD      Default: false        Purpose: Auto-reload on file changes
 STORAGE_SECRET  Default: (unset)      Purpose: Enables per-user storage
+DATABASE_URL   Default: sqlite:///plant_manager.db   Purpose: SQLite database location
